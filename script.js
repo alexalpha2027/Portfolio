@@ -3,6 +3,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const projects = [
     {
+      title: 'Intermediate College Gazipur (ICG)',
+      desc: 'Bilingual college platform with admissions, notices, student services, and protected staff workflows. Built with React, Vite, Cloudflare Pages Functions, and D1 (SQLite).',
+      link: 'https://icg-website-3w6.pages.dev',
+      source: 'https://github.com/anandyadavdev#readme',
+      image: 'assets/icg.webp'
+    },
+    {
       title: 'Home Automation System (IoT + Web)',
       desc: 'Built a gas leakage detection system using NodeMCU and sensors. Integrated real-time alerts for safety monitoring.',
       link: 'https://github.com/alexalpha2027'
@@ -19,9 +26,11 @@ document.addEventListener('DOMContentLoaded', () => {
     card.classList.add('project-card');
 
     card.innerHTML = `
+      ${project.image ? `<img src="${project.image}" alt="Intermediate College Gazipur website preview" width="1440" height="900" loading="lazy" style="width:100%;height:auto;border-radius:6px;margin-bottom:16px">` : ''}
       <h3>${project.title}</h3>
       <p>${project.desc}</p>
-      <a href="${project.link}" target="_blank">View Project</a>
+      <a href="${project.link}" target="_blank" rel="noopener noreferrer">${project.source ? 'Live Website' : 'View Project'}</a>
+      ${project.source ? ` · <a href="${project.source}" target="_blank" rel="noopener noreferrer">GitHub Showcase</a>` : ''}
     `;
 
     projectList.appendChild(card);
